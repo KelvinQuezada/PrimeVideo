@@ -139,5 +139,6 @@ volcado de comprobaciones SQL en `Evidencias/16_base_datos.txt`.
 ## 9. Entregables
 
 - `Informe_PrimeVideo.pdf` — informe técnico con evidencias.
-- `PrimeVideo.zip` — código fuente, script SQL, evidencias, README e informe (sin `bin/obj/.git`).
+- `Comandos_Ejecutados_PrimeVideo.docx` — historial completo de comandos ejecutados.
+- `PrimeVideo.zip` — código fuente, script SQL, evidencias, README, informe y documento de comandos (sin `bin/obj/.git`).
 - Repositorio Git con historial y commit firmado por `Kelvin Quezada <kpquezada@espe.edu.ec>`.
