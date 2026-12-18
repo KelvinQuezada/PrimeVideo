@@ -7,11 +7,11 @@ using PrimeVideo.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Cadena única configurada mediante la variable de entorno
+// Cadena única: user-secrets (ConnectionStrings:PrimeVideoConnection) o variable de entorno
 // ConnectionStrings__PrimeVideoConnection. Nunca se almacena en el repositorio.
 var connectionString = builder.Configuration.GetConnectionString("PrimeVideoConnection")
     ?? throw new InvalidOperationException(
-        "Falta ConnectionStrings__PrimeVideoConnection. Configúrela como variable de entorno.");
+        "Falta ConnectionStrings:PrimeVideoConnection. Configúrela con dotnet user-secrets set o como variable de entorno ConnectionStrings__PrimeVideoConnection.");
 
 // Contexto Database First (catálogo comercial) y contexto Code First (Identity + Favoritos).
 builder.Services.AddDbContext<PrimeVideoContext>(options => options.UseNpgsql(connectionString));
@@ -25,7 +25,7 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
     options.Password.RequireDigit = true;
     options.Password.RequireLowercase = true;
     options.Password.RequireUppercase = true;
-    options.Password.RequireNonAlphanumeric = true;
+    options.Password.RequireNonAlphanumeric = false;
 })
 .AddRoles<IdentityRole>()
 .AddEntityFrameworkStores<ApplicationDbContext>()
@@ -61,6 +61,7 @@ if (!string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(goo
         {
             options.ClientId = googleClientId;
             options.ClientSecret = googleClientSecret;
+            options.CallbackPath = "/signin-google";
         });
 }
 

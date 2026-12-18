@@ -7,8 +7,9 @@ namespace PrimeVideo.Services;
 
 /// <summary>
 /// Implementación de IEmailSender para confirmación de correo.
-/// Si no hay SMTP configurado (Smtp__Host), registra un aviso y no bloquea el registro.
-/// Configuración: Smtp__Host, Smtp__Port, Smtp__User, Smtp__Password, Smtp__From.
+/// Si no hay SMTP configurado, registra un aviso y no bloquea el registro.
+/// Configuración: Email:SmtpHost, Email:SmtpPort, Email:Username, Email:Password,
+/// Email:FromName (user-secrets); también acepta las claves Smt:* anteriores.
 /// </summary>
 public sealed class SmtpEmailSender : IEmailSender<IdentityUser>, IEmailSender
 {
@@ -41,24 +42,41 @@ public sealed class SmtpEmailSender : IEmailSender<IdentityUser>, IEmailSender
 
     private async Task SendCoreAsync(string email, string subject, string htmlMessage)
     {
-        var host = _configuration["Smtp:Host"];
+        var host = _configuration["Email:SmtpHost"] ?? _configuration["Smtp:Host"];
         if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(email))
         {
             _logger.LogWarning("SMTP no configurado: no se envió correo a {Email}.", email);
             return;
         }
 
-        var port = int.TryParse(_configuration["Smtp:Port"], out var p) ? p : 587;
-        var user = _configuration["Smtp:User"];
-        var password = _configuration["Smtp:Password"];
-        var from = _configuration["Smtp:From"] ?? user ?? "no-reply@primevideo.local";
+        var portValue = _configuration["Email:SmtpPort"] ?? _configuration["Smtp:Port"];
+        var port = int.TryParse(portValue, out var p) ? p : 587;
+        var user = _configuration["Email:Username"] ?? _configuration["Smtp:User"];
+        var password = _configuration["Email:Password"] ?? _configuration["Smtp:Password"];
+        var fromName = _configuration["Email:FromName"] ?? _configuration["Smtp:From"] ?? "PrimeVideo";
+        var fromAddress = user ?? _configuration["Smtp:From"] ?? "no-reply@primevideo.local";
 
         using var client = new SmtpClient(host, port)
         {
             EnableSsl = true,
             Credentials = new NetworkCredential(user, password)
         };
-        using var message = new MailMessage(from, email, subject, htmlMessage) { IsBodyHtml = true };
-        await client.SendMailAsync(message);
+        using var message = new MailMessage
+        {
+            From = new MailAddress(fromAddress, fromName),
+            Subject = subject,
+            Body = htmlMessage,
+            IsBodyHtml = true
+        };
+        message.To.Add(email);
+        try
+        {
+            await client.SendMailAsync(message);
+        }
+        catch (Exception ex)
+        {
+            // Un fallo SMTP no debe impedir el registro ni el login de la aplicación.
+            _logger.LogWarning(ex, "No se pudo enviar correo a {Email}: {Message}", email, ex.Message);
+        }
     }
 }

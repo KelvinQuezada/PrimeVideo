@@ -5,7 +5,8 @@ namespace PrimeVideo.Data;
 
 /// <summary>
 /// Crea los roles Administrador y Consulta y, de forma opcional, los usuarios
-/// de prueba. Las contraseñas se leen SOLO de variables de entorno.
+/// de prueba. Las credenciales se leen de user-secrets (BootstrapAdmin:*,
+/// DemoSeller:*) o, como alternativa, de variables de entorno SEED_*.
 /// </summary>
 public static class DbInitializer
 {
@@ -28,14 +29,14 @@ public static class DbInitializer
 
         await SeedUserAsync(
             userManager,
-            configuration["SEED_ADMIN_EMAIL"] ?? "admin@primevideo.local",
-            configuration["SEED_ADMIN_PASSWORD"],
+            configuration["BootstrapAdmin:Email"] ?? configuration["SEED_ADMIN_EMAIL"] ?? "admin@primevideo.local",
+            configuration["BootstrapAdmin:Password"] ?? configuration["SEED_ADMIN_PASSWORD"],
             AdminRole);
 
         await SeedUserAsync(
             userManager,
-            configuration["SEED_CONSULTA_EMAIL"] ?? "consulta@primevideo.local",
-            configuration["SEED_CONSULTA_PASSWORD"],
+            configuration["DemoSeller:Email"] ?? configuration["SEED_CONSULTA_EMAIL"] ?? "consulta@primevideo.local",
+            configuration["DemoSeller:Password"] ?? configuration["SEED_CONSULTA_PASSWORD"],
             ConsultaRole);
     }
 
