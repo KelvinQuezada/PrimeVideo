@@ -1,8 +1,0 @@
-﻿=== VERIFICACION FINAL DE MFA TOTP ===
-Cuenta: admin.laboratorio@ejemplo.com
-             email             | dosfa_activada | intentos_fallidos | tokens |           token_names           
--------------------------------+----------------+-------------------+--------+---------------------------------
- admin.laboratorio@ejemplo.com | t              |                 0 |      2 | AuthenticatorKey, RecoveryCodes
-(1 fila)
-
-Interpretacion: AuthenticatorKey = TOTP configurado; RecoveryCodes = 10 codigos de recuperacion generados.
