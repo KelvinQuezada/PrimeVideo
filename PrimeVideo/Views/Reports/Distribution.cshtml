@@ -1,0 +1,31 @@
+@model List<PrimeVideo.ViewModels.DistributionRow>
+@{
+    ViewData["Title"] = "Reporte A - Distribución";
+}
+
+<div class="container pv-section">
+    <h1 class="pv-title">Reporte A — Distribución del catálogo</h1>
+    <p class="text-muted">Agrupación por tipo de contenido (LINQ / Entity Framework Core).</p>
+
+    <ul class="nav pv-tabs mb-3">
+        <li class="nav-item"><a class="nav-link active" asp-action="Distribution">Distribución</a></li>
+        <li class="nav-item"><a class="nav-link" asp-action="TopYears">Top 5 años</a></li>
+    </ul>
+
+    <table class="table pv-table w-auto">
+        <thead><tr><th>Tipo de contenido</th><th class="text-end">Cantidad</th><th class="text-end">Porcentaje</th></tr></thead>
+        <tbody>
+            @foreach (var row in Model)
+            {
+                <tr>
+                    <td>@row.TipoLegible <span class="text-muted">(@row.TipoContenido)</span></td>
+                    <td class="text-end">@row.Cantidad</td>
+                    <td class="text-end">@((row.Cantidad * 100.0 / ViewBag.Total).ToString("F1"))%</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="fw-bold"><td>Total</td><td class="text-end">@ViewBag.Total</td><td class="text-end">100%</td></tr>
+        </tfoot>
+    </table>
+</div>

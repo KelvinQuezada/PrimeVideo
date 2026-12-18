@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="pv-hero">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Todo el cine y las series, en un solo lugar</h1>
+        <p class="lead">Explora un catálogo real de @ViewBag.TotalTitulos títulos: @ViewBag.TotalPeliculas películas y @ViewBag.TotalSeries series.</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Catalog" asp-action="Index" class="btn btn-prime btn-lg">Explorar catálogo</a>
+        }
+        else
+        {
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-prime btn-lg">Inicia sesión para explorar</a>
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-light btn-lg ms-2">Crear cuenta</a>
+        }
+    </div>
+</div>
+
+<div class="container pv-section">
+    <div class="row g-3 text-center">
+        <div class="col-md-4"><div class="pv-stat"><span class="display-6">@ViewBag.TotalTitulos</span><p>Títulos disponibles</p></div></div>
+        <div class="col-md-4"><div class="pv-stat"><span class="display-6">@ViewBag.TotalPeliculas</span><p>Películas</p></div></div>
+        <div class="col-md-4"><div class="pv-stat"><span class="display-6">@ViewBag.TotalSeries</span><p>Series</p></div></div>
+    </div>
+</div>

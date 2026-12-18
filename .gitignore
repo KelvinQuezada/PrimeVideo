@@ -1,0 +1,24 @@
+# Build artifacts
+**/bin/
+**/obj/
+**/.vs/
+**/node_modules/
+
+# IDE / OS
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+
+# Local secrets (never commit)
+*.env
+*.pfx
+*.key
+secrets.json
+
+# Generated deliverables (se entregan como archivos, no se versionan)
+PrimeVideo.zip
+
+# Python auxiliar
+__pycache__/
+*.pyc

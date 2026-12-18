@@ -1,0 +1,30 @@
+@model List<PrimeVideo.ViewModels.TopYearRow>
+@{
+    ViewData["Title"] = "Reporte B - Top 5 años";
+}
+
+<div class="container pv-section">
+    <h1 class="pv-title">Reporte B — Años con mayor cantidad de contenido</h1>
+    <p class="text-muted">Registros con año, agrupados por año y ordenados de mayor a menor (Top 5).</p>
+
+    <ul class="nav pv-tabs mb-3">
+        <li class="nav-item"><a class="nav-link" asp-action="Distribution">Distribución</a></li>
+        <li class="nav-item"><a class="nav-link active" asp-action="TopYears">Top 5 años</a></li>
+    </ul>
+
+    <table class="table pv-table w-auto">
+        <thead><tr><th>#</th><th>Año de lanzamiento</th><th class="text-end">Cantidad</th></tr></thead>
+        <tbody>
+            @{ var position = 1; }
+            @foreach (var row in Model)
+            {
+                <tr>
+                    <td>@position</td>
+                    <td>@row.Anio</td>
+                    <td class="text-end">@row.Cantidad</td>
+                </tr>
+                position++;
+            }
+        </tbody>
+    </table>
+</div>

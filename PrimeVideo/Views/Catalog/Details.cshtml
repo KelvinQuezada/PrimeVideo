@@ -1,0 +1,55 @@
+@model PrimeVideo.ViewModels.ContentDetailViewModel
+@{
+    ViewData["Title"] = Model.Content.Title;
+}
+
+<div class="container pv-section">
+    <a asp-action="Index" class="btn btn-sm btn-outline-info mb-3">← Volver al catálogo</a>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="pv-detail-poster">
+                <span>@Model.TipoLegible</span>
+            </div>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-controller="Favorites" asp-action="Add" method="post" class="mt-3">
+                    <input type="hidden" name="contenidoId" value="@Model.Content.Id" />
+                    <button type="submit" class="btn btn-prime w-100">★ Agregar a favoritos</button>
+                </form>
+            }
+        </div>
+        <div class="col-lg-8">
+            <h1 class="pv-title">@Model.Content.Title</h1>
+            <div class="mb-3">
+                <span class="badge pv-badge-type">@Model.TipoLegible</span>
+                @if (!string.IsNullOrWhiteSpace(Model.Content.Rating))
+                {
+                    <span class="badge pv-badge-rating">@Model.Content.Rating</span>
+                }
+                <span class="text-muted">Año: @(Model.Content.ReleaseYear?.ToString() ?? "Sin dato")</span>
+                &nbsp;|&nbsp;<span class="text-muted">@Model.Content.DurationText</span>
+            </div>
+
+            <h5 class="mt-4">Sinopsis</h5>
+            <p class="pv-description">@Model.Content.Description</p>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h6>Géneros</h6>
+                    <p>@(Model.Genres.Any() ? string.Join(", ", Model.Genres) : "Sin géneros registrados")</p>
+                    <h6>Países</h6>
+                    <p>@(Model.Countries.Any() ? string.Join(", ", Model.Countries) : "Sin países registrados")</p>
+                </div>
+                <div class="col-md-6">
+                    <h6>Dirección</h6>
+                    <p>@(Model.Directors.Any() ? string.Join(", ", Model.Directors) : "Sin dirección registrada")</p>
+                    <h6>Reparto</h6>
+                    <p>@(Model.Cast.Any() ? string.Join(", ", Model.Cast.Take(15)) : "Sin reparto registrado")</p>
+                </div>
+            </div>
+
+            <p class="small text-muted mt-3">ID interno: @Model.Content.Id &nbsp;|&nbsp; source_id: @Model.Content.SourceId</p>
+        </div>
+    </div>
+</div>

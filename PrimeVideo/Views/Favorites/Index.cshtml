@@ -1,0 +1,42 @@
+@model List<PrimeVideo.ViewModels.FavoriteRow>
+@{
+    ViewData["Title"] = "Mis favoritos";
+}
+
+<div class="container pv-section">
+    <h1 class="pv-title">Mis favoritos</h1>
+    <p class="text-muted">Registros de la tabla Favoritos (Code First) relacionados con el catálogo.</p>
+
+    @if (TempData["Mensaje"] is string mensaje)
+    {
+        <div class="alert alert-success">@mensaje</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-secondary">Todavía no has agregado contenidos a favoritos.</div>
+        <a asp-controller="Catalog" asp-action="Index" class="btn btn-prime">Ir al catálogo</a>
+    }
+    else
+    {
+        <table class="table pv-table">
+            <thead><tr><th>Título</th><th>ID contenido</th><th>Fecha de registro</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var row in Model)
+                {
+                    <tr>
+                        <td><a asp-controller="Catalog" asp-action="Details" asp-route-id="@row.ContenidoId">@row.Titulo</a></td>
+                        <td>@row.ContenidoId</td>
+                        <td>@row.FechaRegistro.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <form asp-action="Remove" method="post">
+                                <input type="hidden" name="id" value="@row.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
