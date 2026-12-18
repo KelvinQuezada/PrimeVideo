@@ -138,8 +138,9 @@ comercial (`PrimeVideoContext`), que se mantiene como Database First.
 | 14 | Acceso anónimo a `/Catalog` redirige a Login | OK |
 | 15 | Migraciones EF Core aplicadas y FK de `Favoritos` verificadas en PostgreSQL | OK |
 
-Las capturas están en `Evidencias/` (`01_inicio.png` … `15_filtro_movie.png`) y el
-volcado de comprobaciones SQL en `Evidencias/16_base_datos.txt`.
+Las capturas están en `Evidencias/` (`01_inicio.png` … `15_filtro_movie.png`), el
+volcado de comprobaciones SQL en `Evidencias/16_base_datos.txt` y la verificación final
+de MFA TOTP (2FA activada + códigos de recuperación) en `Evidencias/17_2fa_verificada.txt`.
 
 ## 8. Seguridad
 
